@@ -12,31 +12,51 @@
     <div class="card">
         <form action="{{ route('companies.store') }}" method="POST" style="display: flex; gap: 1rem; margin-bottom: 2rem;">
             @csrf
-            <input type="text" name="name" placeholder="Company Name (e.g. Google)" 
-                style="flex: 1; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.75rem; color: white;" required>
+            <input type="text" name="name" placeholder="Company Name (e.g. Google)" required>
             <button type="submit" class="btn btn-primary">Add Company</button>
         </form>
 
-        <div style="display: flex; flex-direction: column; gap: 1rem;">
-            @forelse($companies as $company)
-                <div class="card" style="margin-bottom: 0; padding: 1rem; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02);">
-                    <div>
-                        <div style="font-weight: 600;">{{ $company->name }}</div>
-                        <div style="font-size: 0.8rem; color: var(--text-secondary);">
-                            {{ $company->job_applications_count }} Applications
-                        </div>
-                    </div>
-                    <div style="display: flex; gap: 1rem; align-items: center;">
-                        <form action="{{ route('companies.destroy', $company) }}" method="POST" style="display: inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn" style="background: rgba(248, 113, 113, 0.1); color: var(--danger); padding: 0.25rem 0.75rem;" onclick="return confirm('Are you sure you want to delete this company? All associated job applications will have their company reference removed.')">Delete</button>
-                        </form>
-                    </div>
-                </div>
-            @empty
-                <p style="color: var(--text-secondary); text-align: center; width: 100%;">No companies found.</p>
-            @endforelse
+        <div style="background: rgba(30, 41, 59, 0.4); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 1.5rem; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                        <th style="padding: 1.25rem 1.5rem; color: #94a3b8; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Company Name</th>
+                        <th style="padding: 1.25rem 1.5rem; color: #94a3b8; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Applications</th>
+                        <th style="padding: 1.25rem 1.5rem; color: #94a3b8; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody style="color: #e2e8f0;">
+                    @forelse($companies as $company)
+                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.02); transition: background 0.2s; cursor: default;" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='transparent'">
+                        <td style="padding: 1.25rem 1.5rem;">
+                            <div style="font-weight: 600; color: #f8fafc;">{{ $company->name }}</div>
+                        </td>
+                        <td style="padding: 1.25rem 1.5rem;">
+                            <span style="font-size: 0.75rem; background: rgba(99, 102, 241, 0.1); color: #a5b4fc; padding: 0.25rem 0.5rem; border-radius: 0.375rem; border: 1px solid rgba(99, 102, 241, 0.2);">
+                                {{ $company->job_applications_count }} Applications
+                            </span>
+                        </td>
+                        <td style="padding: 1.25rem 1.5rem; text-align: right;">
+                            <form action="{{ route('companies.destroy', $company) }}" method="POST" onsubmit="return confirm('Archive this company entries?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" 
+                                    style="background: none; border: none; color: #f43f5e; cursor: pointer; font-size: 0.8125rem; font-weight: 600; padding: 0; transition: color 0.2s;"
+                                    onmouseover="this.style.color='#fb7185'" onmouseout="this.style.color='#f43f5e'">
+                                    Archive
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="3" style="padding: 3rem; text-align: center; color: #64748b; font-size: 0.875rem;">
+                            No companies track yet.
+                        </td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </div>
 </div>

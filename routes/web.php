@@ -12,6 +12,6 @@ Route::get('/scan', [JobController::class, 'scan'])->name('jobs.scan');
 Route::resource('jobs', JobController::class)->only(['edit', 'update']);
 
 Route::resource('skills', SkillController::class)->only(['index', 'store', 'destroy']);
-Route::resource('sources', JobSourceController::class)->only(['index', 'store', 'destroy']); // Modified to use `JobSourceController::class` directly
+Route::resource('sources', JobSourceController::class)->only(['index', 'store', 'edit', 'update', 'destroy']); // Modified to use `JobSourceController::class` directly
 Route::resource('companies', CompanyController::class)->only(['index', 'store', 'destroy']); // Added
 Route::resource('recruiters', RecruiterController::class)->only(['index', 'store', 'destroy']); // Added
