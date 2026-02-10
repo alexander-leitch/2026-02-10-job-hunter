@@ -9,5 +9,10 @@ class JobSource extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'url', 'is_active'];
+    protected $fillable = ['name', 'url', 'is_active', 'selectors'];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+        'selectors' => 'array',
+    ];
 }

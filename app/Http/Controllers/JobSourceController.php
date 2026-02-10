@@ -17,17 +17,64 @@ class JobSourceController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'url' => 'required|url|max:255',
+            'url' => 'required|url',
+            'selectors' => 'nullable|string', // We'll store it as JSON string then cast
         ]);
 
-        JobSource::create($request->all());
+        $selectors = null;
+        if ($request->filled('selectors')) {
+            $decodedSelectors = json_decode($request->selectors, true);
+            if (json_last_error() !== JSON_ERROR_NONE) {
+                return back()->withErrors(['selectors' => 'Invalid JSON format for selectors.'])->withInput();
+            }
+            $selectors = $decodedSelectors;
+        }
 
-        return redirect()->back()->with('success', 'Job source added successfully!');
+        JobSource::create([
+            'name' => $request->name,
+            'url' => $request->url,
+            'selectors' => $selectors,
+        ]);
+
+        return redirect()->route('sources.index')->with('success', 'Source added successfully.');
+    }
+
+    public function edit(JobSource $source)
+    {
+        return view('sources.edit', compact('source'));
+    }
+
+    public function update(Request $request, JobSource $source)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'url' => 'required|url',
+            'selectors' => 'nullable|string',
+            'is_active' => 'required|boolean',
+        ]);
+
+        $selectors = null;
+        if ($request->filled('selectors')) {
+            $decodedSelectors = json_decode($request->selectors, true);
+            if (json_last_error() !== JSON_ERROR_NONE) {
+                return back()->withErrors(['selectors' => 'Invalid JSON format for selectors.'])->withInput();
+            }
+            $selectors = $decodedSelectors;
+        }
+
+        $source->update([
+            'name' => $request->name,
+            'url' => $request->url,
+            'selectors' => $selectors,
+            'is_active' => $request->is_active,
+        ]);
+
+        return redirect()->route('sources.index')->with('success', 'Source updated successfully.');
     }
 
     public function destroy(JobSource $source)
     {
         $source->delete();
-        return redirect()->back()->with('success', 'Job source removed successfully!');
+        return redirect()->route('sources.index')->with('success', 'Job source removed successfully!');
     }
 }
