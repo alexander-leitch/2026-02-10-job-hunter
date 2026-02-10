@@ -45,4 +45,10 @@ class JobController extends Controller
 
         return redirect()->route('jobs.index')->with('success', 'Job application updated successfully.');
     }
+
+    public function destroy(JobApplication $job)
+    {
+        $job->delete();
+        return redirect()->route('jobs.index')->with('success', 'Job application removed.');
+    }
 }
