@@ -17,6 +17,9 @@ class JobApplication extends Model
     protected $fillable = [
         'title',
         'company',
+        'company_id',
+        'recruiter_id',
+        'work_type',
         'description',
         'url',
         'status',
@@ -37,4 +40,14 @@ class JobApplication extends Model
         'skills_matched' => 'array',
         'applied_at' => 'datetime',
     ];
+
+    public function companyRelation()
+    {
+        return $this->belongsTo(Company::class, 'company_id');
+    }
+
+    public function recruiter()
+    {
+        return $this->belongsTo(Recruiter::class);
+    }
 }

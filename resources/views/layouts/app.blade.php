@@ -15,7 +15,9 @@
             <nav>
                 <a href="{{ route('jobs.index') }}"
                     class="{{ request()->routeIs('jobs.index') ? 'active' : '' }}">Dashboard</a>
-                <a href="{{ route('sources.index') }}" class="{{ request()->routeIs('sources.index') ? 'active' : '' }}">Sources</a>
+                <a href="{{ route('sources.index') }}" class="{{ request()->routeIs('sources.*') ? 'active' : '' }}">Sources</a>
+            <a href="{{ route('companies.index') }}" class="{{ request()->routeIs('companies.*') ? 'active' : '' }}">Companies</a>
+            <a href="{{ route('recruiters.index') }}" class="{{ request()->routeIs('recruiters.*') ? 'active' : '' }}">Agents</a>
                 <a href="{{ route('skills.index') }}"
                     class="{{ request()->routeIs('skills.index') ? 'active' : '' }}">Skills</a>
                 <a href="{{ route('jobs.scan') }}" class="btn btn-primary">Scan New Jobs</a>

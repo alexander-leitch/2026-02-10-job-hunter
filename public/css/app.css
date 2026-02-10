@@ -196,3 +196,75 @@ nav a.active {
 .animate-fade-in {
     animation: fadeIn 0.5s ease forwards;
 }
+
+/* Spreadsheet Styles */
+.spreadsheet-container {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--card-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th {
+    text-align: left;
+    padding: 1rem;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.link-icon {
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+.type-pill {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+}
+
+.type-remote {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent-primary);
+}
+
+.type-hybrid {
+    background: rgba(129, 140, 248, 0.1);
+    color: var(--accent-secondary);
+}
+
+.type-office {
+    background: rgba(248, 250, 252, 0.1);
+    color: var(--text-primary);
+}
